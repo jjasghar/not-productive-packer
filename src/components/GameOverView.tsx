@@ -128,7 +128,7 @@ const GameOverView = (props: GameOverViewProps) => {
     })();
   }, [getStarLevel, show]);
 
-  // 메뉴로 돌아가기 버튼 클릭
+  // Back to Menu 버튼 클릭
   const handleMenuButtonClick = useCallback(() => {
     navigate("/");
   }, [navigate]);
@@ -232,10 +232,10 @@ const GameOverView = (props: GameOverViewProps) => {
               <Bolt bottom={8} right={8} />
 
               {[
-                ["배치한 블록:", placedBlockCount],
-                ["보낸 패키지:", sentPackageCount],
-                ["포장 최고 점수:", bestPackageScore],
-                ["최고 포장 패키지:", `${Math.floor(bestFillingBonus)}%`],
+                ["Blocks Placed:", placedBlockCount],
+                ["Packages Sent:", sentPackageCount],
+                ["Best Package Score:", bestPackageScore],
+                ["Best Filling Bonus:", `${Math.floor(bestFillingBonus)}%`],
               ].map(([label, value], index) => (
                 <Stack
                   key={`game-result-${index}`}
@@ -276,11 +276,11 @@ const GameOverView = (props: GameOverViewProps) => {
         </Panel>
       </Container>
 
-      {/* 메뉴로 돌아가기 버튼 */}
+      {/* Back to Menu 버튼 */}
       <Box marginY={7}>
         <Button onClick={handleMenuButtonClick}>
           <Typography variant="h4" color="white">
-            메뉴로 돌아가기
+            Back to Menu
           </Typography>
         </Button>
       </Box>

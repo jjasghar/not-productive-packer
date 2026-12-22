@@ -11,7 +11,7 @@ export const theme = responsiveFontSizes(
       },
     },
     typography: {
-      fontFamily: "Noto Sans KR, Noto Sans, sans-serif",
+      fontFamily: "Noto Sans, sans-serif",
       h1: {
         fontWeight: "bold",
       },

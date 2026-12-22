@@ -4,34 +4,42 @@ on:
   push:
     branches:
       - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-
-    permissions:
-      contents: write
-
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v3
+      - uses: actions/checkout@v4
 
-      - name: Set Git user
-        run: |
-          git config --global user.email "vactor0911@gmail.com"
-          git config --global user.name "Vactor0911"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
 
-      - name: Install dependencies
-        run: npm install
+      - run: npm ci
 
-      - name: Build the app
-        run: npm run build
+      - run: npm run build
 
-      - name: Set up GitHub token for authentication
-        run: |
-          git config --global url."https://${{ secrets.GH_TOKEN }}@github.com/".insteadOf "https://github.com/"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
-      - name: Deploy to GitHub Pages
-        run: npm run deploy -- --repo https://github.com/${{ github.repository }}.git
-        env:
-          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

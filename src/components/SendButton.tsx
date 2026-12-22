@@ -69,7 +69,7 @@ const SendButton = (props: SendButtonProps) => {
         {/* 텍스트 */}
         {showText && (
           <Typography variant={isMobileLandscape ? "h6" : "h4"}>
-            보내기
+            Send
           </Typography>
         )}
 

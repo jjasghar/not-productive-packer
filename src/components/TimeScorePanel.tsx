@@ -78,7 +78,7 @@ const TimeScorePanel = () => {
             overflow="hidden"
           >
             {/* 헤더 */}
-            <Typography variant="subtitle1">최종 점수 :</Typography>
+            <Typography variant="subtitle1">Final Score:</Typography>
 
             {/* 최종 점수 */}
             <Score variant="total" score={score} />

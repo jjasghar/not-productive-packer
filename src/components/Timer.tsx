@@ -87,7 +87,7 @@ const Timer = () => {
           >
             {/* 텍스트 */}
             <Typography variant="subtitle2" fontSize="60%" lineHeight="60%">
-              시간:
+              Time:
             </Typography>
 
             {/* 잔여 시간 */}
@@ -97,7 +97,7 @@ const Timer = () => {
               lineHeight="100%"
               fontWeight="bold"
             >
-              {(getTimerLeft() * 0.001).toFixed(1)}초
+              {(getTimerLeft() * 0.001).toFixed(1)}s
             </Typography>
 
             {/* 여백 */}

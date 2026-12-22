@@ -30,12 +30,12 @@ const Main = () => {
     []
   );
 
-  // 게임 시작 버튼 클릭
+  // Start Game 버튼 클릭
   const handleStartGameButtonClick = useCallback(() => {
     navigate("/levels");
   }, [navigate]);
 
-  // 플레이 방법 버튼 클릭
+  // How to Play 버튼 클릭
   const handleHowToPlayButtonClick = useCallback(() => {
     navigate("/how-to-play");
   }, [navigate]);
@@ -65,17 +65,17 @@ const Main = () => {
 
         {/* 버튼 컨테이너 */}
         <Stack gap={3}>
-          {/*게임 시작 */}
+          {/*Start Game */}
           <Button onClick={handleStartGameButtonClick}>
             <Typography variant="h4" color="white">
-              게임 시작
+              Start Game
             </Typography>
           </Button>
 
-          {/* 플레이 방법 */}
+          {/* How to Play */}
           <Button onClick={handleHowToPlayButtonClick}>
             <Typography variant="h4" color="white">
-              플레이 방법
+              How to Play
             </Typography>
           </Button>
         </Stack>

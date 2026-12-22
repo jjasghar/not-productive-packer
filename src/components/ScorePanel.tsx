@@ -38,7 +38,7 @@ const ScorePanel = () => {
           fontSize={isMobileLandscape ? "0.65rem" : "inherit"}
           textAlign="center"
         >
-          포장 점수:
+          Package Score:
         </Typography>
         <Stack
           alignItems="center"
@@ -57,7 +57,7 @@ const ScorePanel = () => {
           fontSize={isMobileLandscape ? "0.65rem" : "inherit"}
           textAlign="center"
         >
-          채우기 보너스:
+          Filling Bonus:
         </Typography>
         <Stack
           alignItems="center"
@@ -76,7 +76,7 @@ const ScorePanel = () => {
           fontSize={isMobileLandscape ? "0.65rem" : "inherit"}
           textAlign="center"
         >
-          최종 배달 점수:
+          Final Delivery Score:
         </Typography>
         <Stack
           alignItems="center"

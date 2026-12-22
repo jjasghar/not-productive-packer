@@ -29,7 +29,7 @@ const App = () => {
     <ThemeProvider theme={theme}>
       <CssBaseline />
 
-      <BrowserRouter basename="ficsit-productive-packer-deluxe">
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AudioPlayerWrapper>
           <Routes>
             <Route path="/" element={<Main />} />

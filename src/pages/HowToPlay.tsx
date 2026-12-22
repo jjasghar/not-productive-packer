@@ -69,23 +69,24 @@ const HowToPlay = () => {
             >
               {/* 헤더 */}
               <Typography variant="h4" textAlign="center">
-                FICSIT 생산 포장업체에 오신 것을 환영합니다!
+                Welcome to FICSIT Productive Packer!
               </Typography>
               <Typography variant="subtitle1">
-                귀하는 당사의 존경받는 패키지 채우기 설계자 중 한 명으로 일할 수
-                있는 기회를 얻은 행운의 FICSIT 직원입니다. 축하합니다!
+                You are a lucky FICSIT employee who has been given the opportunity
+                to work as one of our esteemed Package Filling Engineers.
+                Congratulations!
               </Typography>
               <Typography variant="subtitle1">
-                패키지 채우기 설계자는 할당 시간 동안 포장이 잘 된 패키지를
-                최대한 많이 보내야 합니다.
+                A Package Filling Engineer must send as many well-packed packages
+                as possible within the allotted time.
               </Typography>
 
               {/* 플레이 방법 */}
               <Typography variant="h4" textAlign="center">
-                플레이 방법
+                How to Play
               </Typography>
 
-              {/* 블록 */}
+              {/* Blocks */}
               <Stack direction="row" justifyContent="center">
                 {[3, 19, 14].map((blockId, index) => (
                   <Box key={`block-container-${index}`} height={120}>
@@ -100,12 +101,12 @@ const HowToPlay = () => {
                 ))}
               </Stack>
               <Typography variant="h4" textAlign="center">
-                블록
+                Blocks
               </Typography>
               <Typography variant="subtitle1">
-                보드에 블록을 올려 포장을 채우기 시작하세요. 패키지에 블록을
-                놓을 때마다 패키지 포인트에 추가됩니다. 각 블록 오른쪽 아래
-                숫자는 해당 블록이 제공하는 포인트를 나타냅니다.
+                Place blocks on the board to start filling the package. Every
+                block you place adds to your package points. The number in the
+                bottom right of each block shows how many points it gives.
               </Typography>
 
               {/* 채우기 보너스 */}
@@ -120,11 +121,12 @@ const HowToPlay = () => {
                 </Stack>
               </Stack>
               <Typography variant="h4" textAlign="center">
-                채우기 보너스
+                Filling Bonus
               </Typography>
               <Typography variant="subtitle1">
-                패키지가 가득 찰수록 채우기 보너스는 커집니다! 패키지 발송 시
-                채우기 보너스가 패키지 포인트에 배율로 적용됩니다.
+                The fuller the package, the bigger the Filling Bonus! When you send
+                the package, the Filling Bonus is applied as a multiplier to your
+                package points.
               </Typography>
 
               {/* 패키지 보내기 */}
@@ -147,27 +149,27 @@ const HowToPlay = () => {
                 />
               </Stack>
               <Typography variant="h4" textAlign="center">
-                패키지 보내기
+                Send Package
               </Typography>
               <Typography variant="subtitle1">
-                패키지에 더 이상 넣을 수 없는 경우 오른쪽 하단에 있는 보내기
-                버튼을 누르면 됩니다. 그런 다음 패키지 포인트에 채우기 보너스가
-                배로 붙으면서 총 포인트에 추가됩니다.
+                When nothing more fits in the package, press the Send button in
+                the bottom right. The Filling Bonus is then multiplied with your
+                package points and added to your total score.
               </Typography>
               <Typography variant="subtitle1">
-                할당 기간 동안 원하는 만큼 패키지를 보낼 수 있습니다!
+                You can send as many packages as you like during the allotted time!
               </Typography>
 
-              {/* TODO: 보너스 타일 구현 */}
-              {/* 보너스 타일
+              {/* TODO: implement bonus tiles */}
+              {/* Bonus Tile
               <Box height="50px" />
               <Typography variant="h4" textAlign="center">
-                보너스 타일
+                Bonus Tile
               </Typography>
               <Typography variant="subtitle1">
-                때때로 패키지에 보너스 타일이 생성됩니다. 사라지기 전에 이
-                타일에 블록을 떨어뜨리면 해당 블록이 보통 포인트의 4배를 얻게
-                됩니다!
+                Occasionally a bonus tile appears on the package. Drop a block
+                on it before it disappears and that block earns 4x its normal
+                points!
               </Typography> */}
             </Stack>
           </StyledOverlayScrollbarsComponent>
@@ -184,7 +186,7 @@ const HowToPlay = () => {
           >
             <Button onClick={handleBackToMenuButtonClick}>
               <Typography variant="h4" color="white">
-                메뉴로 돌아가기
+                Back to Menu
               </Typography>
             </Button>
           </Box>

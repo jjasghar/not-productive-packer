@@ -78,7 +78,7 @@ const Levels = () => {
     [navigate, resetGame, setIsTimerOver, setTimer]
   );
 
-  // 메인 화면으로 버튼 클릭
+  // Back to Main 버튼 클릭
   const handleMainButtonClick = useCallback(() => {
     navigate("/");
   }, [navigate]);
@@ -143,7 +143,7 @@ const Levels = () => {
               {/* 레벨 정보 */}
               <Stack flex={1} textAlign="left" overflow="hidden">
                 {/* 레벨 */}
-                <Typography variant="h5">레벨 {levelIndex + 1}</Typography>
+                <Typography variant="h5">Level {levelIndex + 1}</Typography>
 
                 {/* 별 */}
                 <Stack direction="row" alignItems="center">
@@ -161,7 +161,7 @@ const Levels = () => {
                 </Stack>
 
                 {/* 최고 점수 */}
-                <Typography variant="subtitle1">최고 점수:</Typography>
+                <Typography variant="subtitle1">Best Score:</Typography>
 
                 <Typography
                   variant="h6"
@@ -174,7 +174,7 @@ const Levels = () => {
                 >
                   {!scores[levelIndex]?.maxScore ||
                   scores[levelIndex]?.maxScore <= 0
-                    ? "없음"
+                    ? "None"
                     : scores[levelIndex]?.maxScore.toLocaleString()}
                 </Typography>
               </Stack>
@@ -182,10 +182,10 @@ const Levels = () => {
           </ButtonBase>
         ))}
 
-        {/* 메인 화면으로 버튼 */}
+        {/* Back to Main 버튼 */}
         <Box marginX="auto" marginY={5}>
           <Button onClick={handleMainButtonClick}>
-            <Typography variant="h4">메인 화면으로</Typography>
+            <Typography variant="h4">Back to Main</Typography>
           </Button>
         </Box>
       </Stack>
