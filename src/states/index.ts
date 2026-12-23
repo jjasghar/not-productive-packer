@@ -79,6 +79,21 @@ export const bestPackageScoreAtom = atom(0);
 // 최고 포장 패키지
 export const bestFillingPercentageAtom = atom(0);
 
+// 전체 레벨 수 (랜덤 레벨 제외)
+export const LEVEL_COUNT = 12;
+
+// 랜덤 레벨 식별자 (점수가 저장되지 않음)
+export const RANDOM_LEVEL = "random";
+
+// 랜덤 레벨 보드 데이터
+export interface BoardInfo {
+  level: number;
+  grid: number[];
+  boltedGrids: number[][];
+  stars: number[];
+}
+export const randomBoardAtom = atom<BoardInfo | null>(null);
+
 // 로컬 저장소 점수 데이터
 export const LeaderBoard = "LeaderBoard";
 export interface LeaderBoardData {

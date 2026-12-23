@@ -13,6 +13,8 @@ import {
   packageRefAtom,
   packageScoreAtom,
   placedBlockCountAtom,
+  RANDOM_LEVEL,
+  randomBoardAtom,
   scoreAtom,
   scoreEffectsAtom,
   sentPackageCountAtom,
@@ -26,7 +28,23 @@ import { getRandBlockId } from "../utils";
 import BlockPlacedAudio from "../assets/audio/block_placed.mp3";
 import { playEffect } from "../utils/audio";
 
+// 레벨에 해당하는 보드 데이터 조회 (랜덤 레벨 포함)
+export const useFindBoard = () => {
+  const randomBoard = useAtomValue(randomBoardAtom);
+
+  return useCallback(
+    (level?: string | number) => {
+      if (level === RANDOM_LEVEL) {
+        return randomBoard ?? undefined;
+      }
+      return BoardData.find((board) => board.level === Number(level));
+    },
+    [randomBoard],
+  );
+};
+
 export const useGame = () => {
+  const findBoard = useFindBoard();
   const setIsPackageSending = useSetAtom(isPackageSendingAtom);
   const timer = useAtomValue(timerAtom);
   const setPackageScore = useSetAtom(packageScoreAtom);
@@ -95,7 +113,7 @@ export const useGame = () => {
 
   // 획득 별 개수 반환
   const getStarLevel = useCallback(() => {
-    const board = BoardData.find((board) => board.level === Number(level));
+    const board = findBoard(level);
     if (!board) {
       return 10000;
     }
@@ -108,7 +126,7 @@ export const useGame = () => {
       return acc;
     }, 0);
     return starLevel;
-  }, [level, score]);
+  }, [findBoard, level, score]);
 
   return {
     level,
@@ -154,29 +172,33 @@ export const useBoard = () => {
   const { getTimerLeft } = useGame();
   const setPlacedBlockCount = useSetAtom(placedBlockCountAtom);
   const { fillingBonusMultiplier } = useGame();
+  const findBoard = useFindBoard();
 
   // 보드 크기
-  const getBoardSize = useCallback((level: number) => {
-    const board = BoardData.find((board) => board.level === Number(level));
+  const getBoardSize = useCallback(
+    (level: string | number) => {
+      const board = findBoard(level);
 
-    if (board) {
+      if (board) {
+        return {
+          width: board.grid[0],
+          height: board.grid[1],
+        };
+      }
+
+      // 레벨에 해당하는 보드가 없는 경우
       return {
-        width: board.grid[0],
-        height: board.grid[1],
+        width: 0,
+        height: 0,
       };
-    }
-
-    // 레벨에 해당하는 보드가 없는 경우
-    return {
-      width: 0,
-      height: 0,
-    };
-  }, []);
+    },
+    [findBoard],
+  );
 
   // 보드 초기화
   const clearBoard = useCallback(
-    (level: number, disabledGridCount = 0) => {
-      const board = BoardData.find((board) => board.level === Number(level));
+    (level: string | number, disabledGridCount = 0) => {
+      const board = findBoard(level);
       if (board) {
         // 새 보드 그리드 생성
         const grid = board.grid;
@@ -186,7 +208,7 @@ export const useBoard = () => {
             Array.from({ length: grid[0] }, (_, x) => ({
               x,
               y,
-            }))
+            })),
         );
 
         // 볼트로 고정된 그리드 추가
@@ -222,7 +244,7 @@ export const useBoard = () => {
         setBoardGrid(newBoardGrid);
       }
     },
-    [setBoardGrid]
+    [findBoard, setBoardGrid],
   );
 
   // 보드에 블록 추가
@@ -262,7 +284,7 @@ export const useBoard = () => {
         return newBoardGrid;
       });
     },
-    [setBoardGrid]
+    [setBoardGrid],
   );
 
   // 보드에 블럭 놓기
@@ -281,7 +303,7 @@ export const useBoard = () => {
 
     // 블록 데이터 추출
     const block = BlockData.find(
-      (block) => block.id === blockIdQueue[draggableBlockGhost.id!]
+      (block) => block.id === blockIdQueue[draggableBlockGhost.id!],
     );
 
     // 블록을 찾을 수 없는 경우 종료
@@ -358,7 +380,7 @@ export const useBoard = () => {
   // 보드 비어있음 여부 확인
   const isBoardEmpty = useMemo(() => {
     return boardGrid.every((row) =>
-      row.every((cell) => (cell.blockId ?? -1) < 0)
+      row.every((cell) => (cell.blockId ?? -1) < 0),
     );
   }, [boardGrid]);
 

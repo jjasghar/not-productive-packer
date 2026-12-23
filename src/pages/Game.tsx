@@ -1,6 +1,6 @@
 import { Box, Stack } from "@mui/material";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { saveScoreToLocalStorage, useIsMobileLandscape } from "../utils";
+import { saveScoreToCookie, useIsMobileLandscape } from "../utils";
 import ConveyorSupport from "../components/ConveyorSupport";
 import Package, {
   COVER_ANIMATION_DURATION,
@@ -19,7 +19,10 @@ import {
   fillingPercentageAtom,
   isPackageSendingAtom,
   isTimeOverAtom,
+  LEVEL_COUNT,
   packageScoreAtom,
+  RANDOM_LEVEL,
+  randomBoardAtom,
   scoreAtom,
   sentPackageCountAtom,
   vhAtom,
@@ -61,6 +64,7 @@ const Game = () => {
   const [isGameOverViewVisible, setIsGameOverViewVisible] = useState(false);
   const isTimeOver = useAtomValue(isTimeOverAtom);
   const { getStarLevel } = useGame();
+  const randomBoard = useAtomValue(randomBoardAtom);
 
   // 게임 종료 시 TimeScorePanel 위치 상태
   const [timeScorePanelPosition, setTimeScorePanelPosition] = useState(20);
@@ -72,7 +76,7 @@ const Game = () => {
   useEffect(() => {
     if (level) {
       // 보드 초기화
-      clearBoard(Number(level));
+      clearBoard(level);
 
       // 게임 배경 음악 재생
       playMusic(GameAudio);
@@ -108,7 +112,7 @@ const Game = () => {
       const disabledGridCount = Math.floor(totalScore / 400);
 
       // 보드 초기화
-      clearBoard(Number(level), disabledGridCount);
+      clearBoard(level!, disabledGridCount);
 
       setTimeout(() => {
         // 패키지 보내기 효과 초기화
@@ -214,7 +218,10 @@ const Game = () => {
 
     setIsGameOver(true);
     const finalScore = sendLastPackage(); // 남은 패키지 전송
-    saveScoreToLocalStorage(level, finalScore, getStarLevel()); // 게임 점수를 로컬 스토리지에 저장
+    // 랜덤 레벨은 점수를 저장하지 않음
+    if (level !== RANDOM_LEVEL) {
+      saveScoreToCookie(level, finalScore, getStarLevel()); // 게임 점수를 쿠키에 저장
+    }
     handleGameOver(); // 게임 종료 처리
   }, [
     getStarLevel,
@@ -227,11 +234,14 @@ const Game = () => {
   ]);
 
   // 레벨 유효성 검증
+  const isRandomLevel = level === RANDOM_LEVEL;
   if (
     !level ||
-    isNaN(Number(level)) ||
-    Number(level) < 1 ||
-    Number(level) > 6
+    (isRandomLevel && !randomBoard) ||
+    (!isRandomLevel &&
+      (isNaN(Number(level)) ||
+        Number(level) < 1 ||
+        Number(level) > LEVEL_COUNT))
   ) {
     return <Navigate to="/levels" />;
   }
@@ -494,11 +504,11 @@ const Game = () => {
           isGameOverViewVisible
             ? "none"
             : isMobileLandscape
-            ? "none"
-            : {
-                xs: "flex",
-                md: "none",
-              }
+              ? "none"
+              : {
+                  xs: "flex",
+                  md: "none",
+                }
         }
         justifyContent="flex-end"
         position="relative"

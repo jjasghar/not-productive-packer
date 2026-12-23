@@ -6,6 +6,7 @@ import {
   boardGridAtom,
   boardGridSizeAtom,
   boardPositionRefAtom,
+  RANDOM_LEVEL,
   type BoardGridProps,
 } from "../states";
 import { useBoard, useGame } from "../hooks";
@@ -29,7 +30,7 @@ const Board = () => {
 
   // 보드 크기
   const boardSize = useMemo(() => {
-    return getBoardSize(Number(level));
+    return getBoardSize(level!);
   }, [getBoardSize, level]);
 
   // 보드 이미지 스타일
@@ -37,7 +38,10 @@ const Board = () => {
     width: "100%",
     height: "100%",
     component: "img" as const,
-    src: Levels[`Level${level}` as keyof typeof Levels],
+    src:
+      level === RANDOM_LEVEL
+        ? Levels.LevelRandomBoard
+        : Levels[`Level${level}` as keyof typeof Levels],
   };
 
   // 블록 렌더링

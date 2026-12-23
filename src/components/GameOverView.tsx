@@ -19,10 +19,9 @@ import {
   bestFillingPercentageAtom,
 } from "../states";
 import { useAtomValue } from "jotai";
-import BoardData from "../assets/boards.json";
 import Button from "../components/Button";
 import Bolt from "../components/Bolt";
-import { useGame } from "../hooks";
+import { useFindBoard, useGame } from "../hooks";
 import { theme } from "../utils/theme";
 import { playEffect } from "../utils/audio";
 import Star1Audio from "../assets/audio/star_1.mp3";
@@ -88,6 +87,7 @@ const GameOverView = (props: GameOverViewProps) => {
   const theme = useTheme();
   const navigate = useNavigate();
   const { level, getStarLevel } = useGame();
+  const findBoard = useFindBoard();
 
   const isMobileLandscape = useIsMobileLandscape();
   const isXs = useMediaQuery(theme.breakpoints.down("sm"));
@@ -98,9 +98,9 @@ const GameOverView = (props: GameOverViewProps) => {
 
   // 현재 레벨의 별점
   const starPoints = useMemo(() => {
-    const board = BoardData.find((board) => board.level === Number(level));
+    const board = findBoard(level);
     return board ? board.stars : [0, 0, 0];
-  }, [level]);
+  }, [findBoard, level]);
 
   // 별점 효과음 재생
   useEffect(() => {

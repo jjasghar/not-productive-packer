@@ -1,0 +1,12 @@
+<svg width="320" height="288" viewBox="-18 -2 324 292" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+            <rect width="64" height="64" fill="white" />
+            <rect width="32" height="32" fill="#e0e0e0" />
+            <rect x="32" y="32" width="32" height="32" fill="#e0e0e0" />
+        </pattern>
+    </defs>
+    <rect width="288" height="288" fill="url(#grid)" />
+    <text x="144" y="215" font-family="sans-serif" font-weight="bold" font-size="220" text-anchor="middle" fill="#3d3d3d">?</text>
+    <rect width="288" height="288" fill="none" vector-effect="non-scaling-stroke" stroke="black" stroke-width="2px" />
+</svg>

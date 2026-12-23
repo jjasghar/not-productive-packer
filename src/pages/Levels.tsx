@@ -13,6 +13,13 @@ import {
   Level4,
   Level5,
   Level6,
+  Level7,
+  Level8,
+  Level9,
+  Level10,
+  Level11,
+  Level12,
+  LevelRandom,
 } from "../assets/images/levels";
 import Button from "../components/Button";
 import StarTwoToneIcon from "@mui/icons-material/StarTwoTone";
@@ -25,13 +32,29 @@ import { useGame } from "../hooks";
 import { useSetAtom } from "jotai";
 import {
   isTimeOverAtom,
-  LeaderBoard,
+  LEVEL_COUNT,
+  RANDOM_LEVEL,
+  randomBoardAtom,
   timerAtom,
   type LeaderBoardData,
 } from "../states";
+import { generateRandomBoard, getScoresFromCookie } from "../utils";
 
 // 게임 레벨 데이터
-const LEVEL_IMAGES = [Level1, Level2, Level3, Level4, Level5, Level6];
+const LEVEL_IMAGES = [
+  Level1,
+  Level2,
+  Level3,
+  Level4,
+  Level5,
+  Level6,
+  Level7,
+  Level8,
+  Level9,
+  Level10,
+  Level11,
+  Level12,
+];
 
 const HoverAnimation = keyframes`
   0% {
@@ -48,13 +71,12 @@ const Levels = () => {
 
   const setTimer = useSetAtom(timerAtom);
   const setIsTimerOver = useSetAtom(isTimeOverAtom);
+  const setRandomBoard = useSetAtom(randomBoardAtom);
   const [scores, setScores] = useState<LeaderBoardData[]>([]);
 
   useEffect(() => {
-    const storedScores = localStorage.getItem(LeaderBoard);
-    if (storedScores) {
-      setScores(JSON.parse(storedScores));
-    }
+    const storedScores = getScoresFromCookie();
+    setScores(storedScores);
   }, []);
 
   // 레벨 버튼 호버
@@ -64,7 +86,12 @@ const Levels = () => {
 
   // 레벨 버튼 클릭
   const handleClick = useCallback(
-    (level: number) => {
+    (level: number | typeof RANDOM_LEVEL) => {
+      // 랜덤 레벨은 새 보드를 생성
+      if (level === RANDOM_LEVEL) {
+        setRandomBoard(generateRandomBoard());
+      }
+
       // 게임 상태 초기화
       resetGame();
 
@@ -75,7 +102,7 @@ const Levels = () => {
       playEffect(GameStartAudio);
       navigate(`/game/${level}`);
     },
-    [navigate, resetGame, setIsTimerOver, setTimer]
+    [navigate, resetGame, setIsTimerOver, setRandomBoard, setTimer]
   );
 
   // Back to Main 버튼 클릭
@@ -86,7 +113,7 @@ const Levels = () => {
   return (
     <Container maxWidth="md">
       <Stack gap={2} paddingY={4}>
-        {Array.from({ length: 6 }).map((_, levelIndex) => (
+        {Array.from({ length: LEVEL_COUNT }).map((_, levelIndex) => (
           <ButtonBase
             key={`level-button-${levelIndex + 1}`}
             disableRipple
@@ -181,6 +208,46 @@ const Levels = () => {
             </Stack>
           </ButtonBase>
         ))}
+
+        {/* 랜덤 레벨 (점수가 저장되지 않음) */}
+        <ButtonBase
+          disableRipple
+          onMouseEnter={handleHover}
+          onClick={() => handleClick(RANDOM_LEVEL)}
+          sx={{
+            width: "100%",
+            boxShadow: `0 8px 0 rgba(0, 0, 0, 0.15)`,
+          }}
+        >
+          <Stack
+            width="100%"
+            direction="row"
+            alignItems="center"
+            padding={2}
+            paddingY={1}
+            gap={2}
+            sx={{
+              backgroundColor: "white",
+              border: "2px solid black",
+              "&:hover": {
+                backgroundColor: "#b6e5d6",
+              },
+            }}
+          >
+            <Box
+              component="img"
+              alt="Random Level"
+              src={LevelRandom}
+              height="100px"
+            />
+            <Stack flex={1} textAlign="left" overflow="hidden">
+              <Typography variant="h5">Random Level</Typography>
+              <Typography variant="subtitle1">
+                A new board every time. Score is not saved.
+              </Typography>
+            </Stack>
+          </Stack>
+        </ButtonBase>
 
         {/* Back to Main 버튼 */}
         <Box marginX="auto" marginY={5}>
