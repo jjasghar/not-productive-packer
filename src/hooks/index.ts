@@ -112,21 +112,24 @@ export const useGame = () => {
   }, [timer]);
 
   // 획득 별 개수 반환
-  const getStarLevel = useCallback(() => {
-    const board = findBoard(level);
-    if (!board) {
-      return 10000;
-    }
-
-    const stars = board.stars;
-    const starLevel = stars.reduce((acc, curr, index) => {
-      if (score >= curr) {
-        return index + 1;
+  const getStarLevel = useCallback(
+    (finalScore: number = score) => {
+      const board = findBoard(level);
+      if (!board) {
+        return 10000;
       }
-      return acc;
-    }, 0);
-    return starLevel;
-  }, [findBoard, level, score]);
+
+      const stars = board.stars;
+      const starLevel = stars.reduce((acc, curr, index) => {
+        if (finalScore >= curr) {
+          return index + 1;
+        }
+        return acc;
+      }, 0);
+      return starLevel;
+    },
+    [findBoard, level, score],
+  );
 
   return {
     level,

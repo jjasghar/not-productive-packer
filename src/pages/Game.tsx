@@ -163,9 +163,9 @@ const Game = () => {
 
   // 게임 종료 시 마지막 패키지 전송
   const sendLastPackage = useCallback(() => {
-    // 보드가 비어있지 않다면 실행
+    // 보드가 비어있다면 보낼 패키지가 없으므로 현재 점수가 최종 점수
     if (isBoardEmpty) {
-      return;
+      return score;
     }
 
     const finalScore = score + Math.round(packageScore * fillingBonus);
@@ -220,7 +220,7 @@ const Game = () => {
     const finalScore = sendLastPackage(); // 남은 패키지 전송
     // 랜덤 레벨은 점수를 저장하지 않음
     if (level !== RANDOM_LEVEL) {
-      saveScoreToCookie(level, finalScore, getStarLevel()); // 게임 점수를 쿠키에 저장
+      saveScoreToCookie(level, finalScore, getStarLevel(finalScore)); // 게임 점수를 쿠키에 저장
     }
     handleGameOver(); // 게임 종료 처리
   }, [
